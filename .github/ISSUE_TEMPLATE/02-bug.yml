@@ -1,0 +1,39 @@
+name: "오류 알리기"
+description: "기대한 것과 실제 결과가 달랐던 장면을 알려주세요."
+title: "[오류] "
+body:
+  - type: markdown
+    attributes:
+      value: "이곳에 쓰면 누구나 읽을 수 있습니다. 계정·연락처·개인 기록·비공개 코드·인증 정보는 빼주세요. 이미 같은 의견이 있다면 그 글에 경험을 덧붙여 주세요."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "어디서 무엇을 하셨나요?"
+      description: "다른 사람이 같은 상황을 따라 할 수 있게 적어주세요."
+      placeholder: "저장에서 공방을 검색하고 준비물을 고른 뒤 검색어를 지웠어요."
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "실제로 어떻게 됐나요?"
+      description: "화면에 나온 결과를 적어주세요."
+      placeholder: "예시로, 선택 표시가 첫 항목으로 옮겨갔어요."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "기대했던 결과는 무엇이었나요?"
+      description: "선택 사항입니다."
+      placeholder: "공방 준비물이 그대로 선택돼 있길 기대했어요."
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "기기와 앱 버전"
+      description: "제품 일련번호나 기기 이름은 제외해 주세요."
+      placeholder: "macOS 버전과 사용한 화면 이름"
+    validations:
+      required: false

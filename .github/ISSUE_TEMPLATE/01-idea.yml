@@ -1,0 +1,31 @@
+name: "건의와 의견"
+description: "쓰면서 아쉬웠던 점, 지키고 싶은 기능, 새롭게 해보고 싶은 일을 들려주세요."
+title: "[건의] "
+body:
+  - type: markdown
+    attributes:
+      value: "이곳에 쓰면 누구나 읽을 수 있습니다. 계정·연락처·개인 기록·비공개 코드·인증 정보는 빼주세요. 이미 같은 의견이 있다면 그 글에 경험을 덧붙여 주세요."
+  - type: textarea
+    id: experience
+    attributes:
+      label: "어떤 경험을 하셨나요?"
+      description: "바꾸고 싶은 점이나 계속 남았으면 하는 점 한 가지면 충분합니다."
+      placeholder: "저장과 실행 중 어디서 공방 안내 문구를 찾아야 할지 헷갈렸어요."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "어떤 일이 가능해지면 좋을까요?"
+      description: "해결책을 몰라도 좋습니다."
+      placeholder: "버튼 이름만 보고도 어디로 들어갈지 알고 싶어요."
+    validations:
+      required: false
+  - type: textarea
+    id: participation
+    attributes:
+      label: "더 함께하고 싶은 일이 있나요?"
+      description: "예를 들어 다시 써보기, 그림 그리기, 개발 또는 이번 의견만 남기기"
+      placeholder: "바뀐 문구를 처음 보는 사람이 알아볼 수 있는지 확인할게요."
+    validations:
+      required: false
