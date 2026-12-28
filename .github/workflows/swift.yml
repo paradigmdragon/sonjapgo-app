@@ -2,7 +2,7 @@ name: macOS Swift
 on:
   push:
     branches: [main]
-    paths: ['Package.swift', 'Sources/**', 'Tests/**']
+    paths: ['Package.swift', 'Sources/**', 'Tests/**', '.github/workflows/swift.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -12,12 +12,16 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-26
+    # Test the documented SDK on main and the newer OS on pull requests.
+    runs-on: ${{ github.event_name == 'push' && 'macos-15-intel' || 'macos-26' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+      - name: Select Xcode 26 for macOS 15
+        if: github.event_name == 'push'
+        run: echo "DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer" >> "$GITHUB_ENV"
       - name: Check toolchain
         run: |
           xcodebuild -version
